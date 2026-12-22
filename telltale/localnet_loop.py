@@ -1,6 +1,6 @@
 """Localnet loop: 3 bait-writing miners (good, lazy, copier), 1 validator, 3 simulated providers.
 Start the node: docker run -d -p 9944:9944 -p 9945:9945 ghcr.io/raofoundation/subtensor-localnet:devnet
-Run: python -m canary.localnet_loop [ws://127.0.0.1:9944]
+Run: python -m telltale.localnet_loop [ws://127.0.0.1:9944]
 Signed requests, scoring, real SetWeights, round commitment published on chain, fire verified in the ledger."""
 import asyncio, json, os, subprocess, sys, time
 from types import SimpleNamespace
@@ -10,7 +10,7 @@ from bittensor.keyfiles import Keypair
 from . import baits, ledger, scoring, sim, tokens
 
 URL = sys.argv[1] if len(sys.argv) > 1 else "ws://127.0.0.1:9944"
-P = os.environ.setdefault("BT_WALLET_PATH", "/tmp/canary-wallets")
+P = os.environ.setdefault("BT_WALLET_PATH", "/tmp/telltale-wallets")
 SEED = os.urandom(32)  # validator secret seed, never leaves this process
 alice = Keypair.create_from_uri("//Alice")
 ALICE = SimpleNamespace(coldkey=alice, coldkeypub=alice, hotkey=alice)
@@ -73,7 +73,7 @@ async def main():
         procs = []
         for i, (k, w) in enumerate(miners.items()):
             env = dict(env_base, MINER_COLD=w.name, MINER_KIND=k)
-            procs.append(subprocess.Popen([sys.executable, "-m", "uvicorn", "canary.miner_app:app", "--port", str(8101 + i)],
+            procs.append(subprocess.Popen([sys.executable, "-m", "uvicorn", "telltale.miner_app:app", "--port", str(8101 + i)],
                                           env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         await asyncio.sleep(6)
         try:
