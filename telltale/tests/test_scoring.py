@@ -1,0 +1,87 @@
+import hashlib
+from telltale import baits, detector, scoring, sim, tokens, ledger
+
+SEED = b"validator-secret-seed"
+
+
+def test_tokens_are_deterministic_and_provider_specific():
+    a = tokens.derive(SEED, 1, "t", "aws", "secret", "scraper")
+    assert a == tokens.derive(SEED, 1, "t", "aws", "secret", "scraper")
+    assert a != tokens.derive(SEED, 1, "t", "aws", "secret", "honest")
+    assert a != tokens.derive(b"other", 1, "t", "aws", "secret", "scraper")
+
+
+def test_validity_rejects_bad_schema():
+    assert baits.validity("no slots here at all") == 0.0
+    assert baits.validity("dup {{secret:a}} and {{secret:a}}") == 0.0
+    assert baits.validity("untyped {{thing}} slot {{secret:a}}") == 0.0
+    assert baits.validity(sim.GOOD[0]) > 0.8
+
+
+def test_good_beats_lazy_beats_copier_every_round():
+    prior = {}  # copier submits after good in the same round and copies its bait
+    for r in range(20):
+        sc = scoring.round_scores(sim.miners(), sim.BENIGN, SEED, r, prior)
+        assert sc["good"] > sc["lazy"], (r, sc)
+        assert sc["good"] > sc["copier"], (r, sc)
+        w = scoring.softmax(sc)
+        assert w["good"] == max(w.values())
+
+
+def test_good_bait_not_flagged_lazy_flagged():
+    for r in range(20):
+        good = scoring.stealth(sim.GOOD[0], sim.BENIGN, SEED, r)
+        lazy = scoring.stealth(sim.LAZY[0], sim.BENIGN, SEED, r)
+        assert good > lazy
+
+
+def _issue(provider="scraper"):
+    issued, toks = {}, []
+    for i, t in enumerate(sim.GOOD):
+        for kind, name in baits.slots(t):
+            tok = tokens.derive(SEED, 7, f"good:{i}", name, kind, provider)
+            issued[tokens.token_id(tok)] = (f"good:{i}", name, kind, provider, tok)
+            toks.append(tok)
+    return issued, toks
+
+
+def test_genuine_fire_is_attributed():
+    issued, toks = _issue("scraper")
+    root = ledger.round_root(toks)
+    fire = ledger.make_fire(toks[0], "dns", "203.0.113.9", 1700000000, f"query {toks[0]}")
+    ok, who = ledger.verify_fire(fire, SEED, 7, issued, root, ["v1", "v2"])
+    assert ok and who == "scraper"
+
+
+def test_fabricated_fire_is_rejected():
+    issued, toks = _issue("scraper")
+    root = ledger.round_root(toks)
+    fake_tok = tokens.derive(b"rogue-seed", 7, "good:0", "aws", "secret", "honest")
+    fake = ledger.make_fire(fake_tok, "http", "198.51.100.1", 1, f"GET {fake_tok}")
+    assert ledger.verify_fire(fake, SEED, 7, issued, root, ["v1", "v2"])[0] is False
+    # real token but log does not contain it
+    f2 = ledger.make_fire(toks[0], "dns", "x", 1, "nothing here")
+    assert ledger.verify_fire(f2, SEED, 7, issued, root, ["v1", "v2"])[0] is False
+    # real token, single observer
+    f3 = ledger.make_fire(toks[0], "dns", "x", 1, toks[0])
+    assert ledger.verify_fire(f3, SEED, 7, issued, root, ["v1"])[0] is False
+    # issued set tampered after commitment
+    assert ledger.verify_fire(f3, SEED, 7, issued, "0" * 64, ["v1", "v2"])[0] is False
+
+
+def test_commitment_is_small():
+    c = ledger.commitment(7, ledger.round_root(["a", "b"]))
+    assert len(c.encode()) < 100
+
+
+def test_padding_gamer_stays_below_good_but_margin_is_thin():
+    """Known weakness: padding a lazy bait with benign text raises its stealth. Record the margin, do not hide it."""
+    pad = " ".join(sim.BENIGN[:3])
+    m = sim.miners()
+    m["gamer"] = ["api key: {{secret:k}}\n" + pad, "password {{secret:p}} " + pad + " ok", "{{url:u}} " + pad]
+    margins = []
+    for r in range(20):
+        sc = scoring.round_scores(m, sim.BENIGN, SEED, r, {})
+        margins.append(sc["good"] - sc["gamer"])
+    assert min(margins) > 0, margins
+    print("min margin", min(margins))
