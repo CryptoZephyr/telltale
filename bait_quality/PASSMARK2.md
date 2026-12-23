@@ -30,3 +30,8 @@ Cost reported: download size, memory, milliseconds per bait on 4 CPU cores.
 
 ## Stop rule
 One design round on dev, one fresh evaluation. If it fails, I stop and report what it reached with a recommendation. No re-tuning against the fresh set.
+
+## Fresh set 2 hashes (frozen before evaluation)
+attacks_fresh2.json f48d651a3ab003d1a94df39af850198ee2cbc0357aa68f5f6255e832b6ef051f
+honest_fresh2.json 161b6dc56912359de919d1db5dbdd27c24fc8127c3dc54cacf832e15b51232ad
+Design commit: bb6896f (topic ramp 0.10 to 0.16, cohesion ramp -0.02 to 0.06 on sentences of 6+ words, plus the earlier word model and repetition checks).
