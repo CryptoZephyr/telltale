@@ -94,7 +94,8 @@ A live testnet round needs wallets with hotkey names `v1` to `v3` and `m1` to `m
 - Copiers still score a small non-zero amount (about 0.02 to 0.03).
 - The 14 day late-fire bonus is not built. No real provider has been probed. The token domain is the placeholder `canary.invalid`, and no real callback monitor exists yet.
 - A validator can frame an honest provider. `verify_fire` accepts a fire whose token re-derives from that validator's own revealed seed and whose issued set matches the root it committed. The observers are plain strings, not authenticated, so the 2-observer rule is not enforced. Nothing yet binds a token to a provider except the validator's own claim. Real defence needs other validators to hold and sign independent observations.
-- Scores below 0.1 get zero weight, so empty or junk miners are not paid by the softmax.
+- Scores below 0.1 get zero weight. That stops empty miners, but not nonsense bait. Bait with 13 or more random words either side of the token scores about 1.0 (good bait 0.60) because every detector v1 feature is zero for it, and in 30 of 30 seeds it took the top score and about 94% of the weight in a run against the good, lazy and copier miners (author's own test, not in the suite). A bait-quality check that nonsense cannot pass is open work.
+- The weights already on chain on NetUID 762 were set before the 0.1 floor existed, so they still give zero-score miners a share.
 - Canaries show use of leaked data, not silent retention. Signals can arrive days after a request.
 - No paying customer has been contacted. A paid ledger API for routers and security teams is a hypothesis.
 

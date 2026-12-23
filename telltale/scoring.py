@@ -44,7 +44,7 @@ def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict):
     return out
 
 
-FLOOR = 0.1  # scores below this get zero weight, so empty or junk miners are not paid
+FLOOR = 0.1  # scores below this get zero weight. Stops empty miners. Nonsense bait can still score high, see README limits
 
 
 def softmax(scores: dict, temp=0.15, floor=FLOOR):

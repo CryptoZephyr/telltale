@@ -46,11 +46,11 @@ def main():
         counts[who] += 1
     say("ledger: " + ", ".join(f"{p} {n} fire" + ("" if n == 1 else "s") for p, n in counts.items()))
 
-    say("\n== A rogue validator invents a fire against 'honest' ==")
+    say("\n== A made-up token is reported as a fire against 'honest' ==")
     fake_tok = tokens.derive(b"rogue-seed", rid, "good:0", "aws", "secret", "honest")
     fake = ledger.make_fire(fake_tok, "http", "198.51.100.1", 5, f"GET {fake_tok}")
     ok, why = ledger.verify_fire(fake, SEED, rid, issued, root, ["rogue", "rogue"])
-    say(f"fabricated fire: accepted={ok}, reason={why}")
+    say(f"made-up token: accepted={ok}, reason={why}")
 
 
 if __name__ == "__main__":
