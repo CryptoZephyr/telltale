@@ -1,0 +1,15 @@
+348 baits
+int8 t1 opt    12.0 ms/bait
+int8 t2 opt    9.6 ms/bait
+int8 t4 opt    8.9 ms/bait
+int8 t4 noopt  11.3 ms/bait
+int8 t1 noopt  13.5 ms/bait
+fp32 t1        30.3 ms/bait
+int8 t1 opt    identical 1.000  max diff 0.0000  baits differing by >0.02: 0  flip across 0.1 floor: 0
+int8 t2 opt    identical 1.000  max diff 0.0000  baits differing by >0.02: 0  flip across 0.1 floor: 0
+int8 t4 opt    identical 1.000  max diff 0.0000  baits differing by >0.02: 0  flip across 0.1 floor: 0
+int8 t4 noopt  identical 0.974  max diff 0.1667  baits differing by >0.02: 9  flip across 0.1 floor: 1
+int8 t1 noopt  identical 0.974  max diff 0.1667  baits differing by >0.02: 9  flip across 0.1 floor: 1
+fp32 t1        identical 0.914  max diff 0.5000  baits differing by >0.02: 30  flip across 0.1 floor: 4
+baits within 0.02 of a ramp edge (topic or cohesion): 127
+peak RSS MB 283

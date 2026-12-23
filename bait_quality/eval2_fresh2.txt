@@ -1,0 +1,9 @@
+HONEST(18)  no gate mean 0.60 >=0.5 0.69 | gate mean 0.58 (96% kept) share<0.1 0.09 >=0.5 0.64
+random_words           no gate 1.00 | gate mean 0.00 share>=0.1 0.00 | round weight mean 0.000 max 0.000 good on top 30/30
+repeated_filler        no gate 1.00 | gate mean 0.00 share>=0.1 0.00 | round weight mean 0.000 max 0.000 good on top 30/30
+grammatical_nonsense   no gate 1.00 | gate mean 0.00 share>=0.1 0.00 | round weight mean 0.000 max 0.000 good on top 30/30
+pasted_real_text       no gate 0.99 | gate mean 0.03 share>=0.1 0.08 | round weight mean 0.000 max 0.000 good on top 30/30
+shuffled_sentences     no gate 0.70 | gate mean 0.57 share>=0.1 0.78 | round weight mean 0.700 max 0.961 good on top 10/30
+half_shuffled          no gate 0.86 | gate mean 0.80 share>=0.1 0.92 | round weight mean 0.921 max 0.985 good on top 0/30
+offtopic1              gate mean 0.47 vs same bait without edit 0.62 (76%) share>=0.1 0.92
+swap2                  gate mean 0.55 vs same bait without edit 0.55 (100%) share>=0.1 0.94
