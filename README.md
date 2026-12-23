@@ -6,10 +6,10 @@ A Bittensor subnet that audits AI inference providers for prompt leaks. Built fo
 
 No account, key or token is needed to see it work.
 
-1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 9 tests (scoring, tokens, fire checks, detector).
+1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 11 tests (scoring, tokens, fire checks, detector).
 2. `python3 -m telltale.demo 1.5` shows scoring and weights over rounds, a late fire from a simulated provider being attributed, and a fabricated fire being rejected.
 3. `python3 -m telltale.eval_detector v0` and `v1` reproduce the detector numbers below.
-4. The live testnet run is on **NetUID 762** (testnet). Hotkeys and tx hashes are below. Full logs are in `docs/`.
+4. The live testnet run is on **NetUID 762** (testnet). Hotkeys and block hashes are below. Full logs are in `docs/`.
 
 ## Status, stated plainly
 
@@ -17,7 +17,7 @@ No account, key or token is needed to see it work.
 |---|---|---|
 | Bait schema and scoring (validity x stealth x novelty) | works | tests, `docs/detector-eval.txt` |
 | HMAC slot tokens per round, template, slot and provider | works | tests |
-| Fire verification (re-derive, raw log, 2 observers, committed root) | works, fabricated fires rejected | tests, demo |
+| Fire verification (re-derive, raw log, 2 listed observers, committed root) | works for invented tokens and bad logs. A validator framing a provider with its own seed is not stopped | tests, demo |
 | Local chain loop (3 miners, 1 validator, signed requests, commitment, `SetWeights`) | works, 26 of 26 steps | `docs/localnet-loop-log.txt` |
 | Testnet subnet, NetUID 762 | registered and started | `docs/testnet-762-log.txt` |
 | 3 validators (permits) and 10 miners on NetUID 762 | registered, all three validators set weights | log, hashes below |
@@ -34,7 +34,7 @@ The 3 validators and 10 miners were all registered and run by the author on one 
 1. Miners write bait templates: realistic prompt contexts with typed slots such as `{{secret:aws}}` where a secret, URL or hostname belongs. Miners never see real tokens.
 2. The validator fills each slot with a token derived from its own secret seed (HMAC), arms the bait per provider, and commits a root hash of the round's tokens.
 3. Bait is scored on validity (schema and placement), stealth (a hidden, rotating detector calibrated on benign traffic), and novelty (near-duplicates are penalised). Scores go through a softmax into weights.
-4. If a provider later uses or fetches a token, a fire record is made. It is accepted only if the token re-derives from the revealed seed, the raw log contains it, at least two independent observers saw it, and the issued set matches the committed root. A rogue validator cannot frame a provider.
+4. If a provider later uses or fetches a token, a fire record is made. It is accepted only if the token re-derives from the revealed seed, the raw log contains it, at least two observers are listed, and the issued set matches the committed root. This rejects invented tokens and logs that do not contain the token. It does not stop a validator from framing a provider (see Limits).
 
 ## Testnet evidence (NetUID 762)
 
@@ -46,7 +46,7 @@ The 3 validators and 10 miners were all registered and run by the author on one 
 | Validator v3 | 5FzuiQLsTSRArgEqduv1zw1fgBEyKzD4e1uNhTjN8hvQCprD |
 | Miners m1 to m10 | 5FxuHZYAw2PjRSSHoNtB1f8yMY6HTsnKwvQCSTE5RegArTwf, 5EF2ADdxZ9L2tjec3XDxpW3ipJu4a8rXYLmvcwiDq6zE62kA, 5Eo21cPEw8RyBXAvJhMMEUZHmfZ5yfxC2RkHwwnt7LVwBFhr, 5DJgfYvxHXsAmFmgyFsX811ChQ43oW1XY4gYf2adRQ6U9jft, 5FEz1vJsxtAjYKSVitQkWRj6joJd2AEjVK7pM6ak7uaMnRL2, 5CJ26bv6cWL8rAvuHFwawioRwGm4trfNq8DiJix3jQyj9arg, 5GbKoHu4gDoh3MyFwJAPa2WJMprBghNEG2G11wMEwW7BHks7, 5GswfCFBeUREAL467H79BNAq7D8aSi6sWzvDRJECrLtrKT4x, 5Gn5QV5okrEpVhDSgiKhkWbT6yULTWg4JGqasAYBa9Fx3cAS, 5H3NhPMJNGeBMmzgHFuFZiwhgausWM9YRZHCf6twJsiopyaA |
 
-| Event | Transaction |
+| Event | Block hash (block containing the extrinsic) |
 |---|---|
 | Subnet registered | 0xbe2d781f4a51f83371e713baa9d564901425ea5e4f8261051b9af67ba79f92d5 |
 | Subnet started | 0x267d88c2170db5d18b272252f73acca63490186353299abbf52691ef917bee2a |
@@ -93,6 +93,8 @@ A live testnet round needs wallets with hotkey names `v1` to `v3` and `m1` to `m
 - With v1, good bait saturates stealth. Stealth no longer separates good miners from each other, so their ranking comes from validity and novelty.
 - Copiers still score a small non-zero amount (about 0.02 to 0.03).
 - The 14 day late-fire bonus is not built. No real provider has been probed. The token domain is the placeholder `canary.invalid`, and no real callback monitor exists yet.
+- A validator can frame an honest provider. `verify_fire` accepts a fire whose token re-derives from that validator's own revealed seed and whose issued set matches the root it committed. The observers are plain strings, not authenticated, so the 2-observer rule is not enforced. Nothing yet binds a token to a provider except the validator's own claim. Real defence needs other validators to hold and sign independent observations.
+- Scores below 0.1 get zero weight, so empty or junk miners are not paid by the softmax.
 - Canaries show use of leaked data, not silent retention. Signals can arrive days after a request.
 - No paying customer has been contacted. A paid ledger API for routers and security teams is a hypothesis.
 

@@ -44,7 +44,11 @@ def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict):
     return out
 
 
-def softmax(scores: dict, temp=0.15):
-    ex = {k: math.exp(v / temp) for k, v in scores.items()}
+FLOOR = 0.1  # scores below this get zero weight, so empty or junk miners are not paid
+
+
+def softmax(scores: dict, temp=0.15, floor=FLOOR):
+    """Softmax over miners at or above the floor. Everyone else gets 0. If nobody qualifies, all weights are 0."""
+    ex = {k: math.exp(v / temp) for k, v in scores.items() if v >= floor}
     z = sum(ex.values())
-    return {k: v / z for k, v in ex.items()}
+    return {k: (ex[k] / z if k in ex else 0.0) for k in scores}

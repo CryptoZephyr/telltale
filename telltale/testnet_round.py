@@ -45,6 +45,9 @@ async def main():
     w = scoring.softmax(sc)
     print("scores", {k: round(v, 3) for k, v in sc.items()}, flush=True)
     print("SCOREJSON", json.dumps(sc), flush=True)
+    if sum(w.values()) == 0:
+        print("no miner reached the score floor, not setting weights", flush=True)
+        return
     if os.environ.get("DRY"):
         print("DRYJSON", json.dumps({h: round(w[h], 4) for h in KINDS}))
         return

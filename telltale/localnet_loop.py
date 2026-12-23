@@ -116,7 +116,10 @@ async def main():
             except Exception as e:
                 rec("commitment read back matches", False, f"{type(e).__name__}: {e}")
         uids = [uid_of[miners[k].hotkey.ss58_address] for k in kinds]
-        await ex(c, "set_weights from scores", bt.SetWeights(netuid=netuid, uids=uids, weights=[w[k] for k in kinds]), val, tries=40)
+        if sum(w.values()) == 0:
+            rec("set_weights from scores", False, "no miner reached the score floor")
+        else:
+            await ex(c, "set_weights from scores", bt.SetWeights(netuid=netuid, uids=uids, weights=[w[k] for k in kinds]), val, tries=40)
         await asyncio.sleep(5)
         try:
             rec("weights on chain", True, await c.read("weights", netuid=netuid))

@@ -96,3 +96,19 @@ def test_v1_detector_separates_padded_bait_on_heldout_set():
         b = sum(scoring.stealth(t, sim.BENIGN, seed, r, template_id=f"t{i}") for i, t in enumerate(heldout.PADDED_HELDOUT)) / len(heldout.PADDED_HELDOUT)
         gaps.append(g - b)
     assert min(gaps) > 0.4, min(gaps)
+
+
+def test_floor_gives_zero_weight_to_empty_miners():
+    scores = {"good": 0.5, **{f"empty{i}": 0.0 for i in range(200)}}
+    w = scoring.softmax(scores)
+    assert w["good"] == 1.0 and sum(w[k] for k in w if k != "good") == 0.0
+    assert sum(scoring.softmax({"a": 0.05, "b": 0.0}).values()) == 0.0
+
+
+def test_demo_ledger_total_comes_from_fires():
+    import io, contextlib
+    from telltale import demo
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        demo.main()
+    assert "ledger: honest 0 fires, scraper 1 fire, reseller 0 fires" in buf.getvalue()

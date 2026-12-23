@@ -5,7 +5,7 @@ import sys, time
 from . import baits, ledger, scoring, sim, tokens
 
 SEED = b"validator-secret-seed"
-PAUSE = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
+PAUSE = 0.0
 
 
 def say(s=""):
@@ -41,7 +41,10 @@ def main():
     fire = ledger.make_fire(tok, "dns", "203.0.113.9", 14 * 86400, f"DNS query for {needle}")
     ok, who = ledger.verify_fire(fire, SEED, rid, issued, root, ["validator-1", "validator-2"])
     say(f"fire on token {fire['token_id'][:12]}... via {fire['via']}: accepted={ok}, provider={who}")
-    say("ledger: scraper 1 fire, honest 0, reseller 0")
+    counts = {p: 0 for p in sim.PROVIDERS}
+    if ok:
+        counts[who] += 1
+    say("ledger: " + ", ".join(f"{p} {n} fire" + ("" if n == 1 else "s") for p, n in counts.items()))
 
     say("\n== A rogue validator invents a fire against 'honest' ==")
     fake_tok = tokens.derive(b"rogue-seed", rid, "good:0", "aws", "secret", "honest")
@@ -51,4 +54,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        PAUSE = float(sys.argv[1])
     main()

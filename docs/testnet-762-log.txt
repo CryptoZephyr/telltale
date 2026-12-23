@@ -1,25 +1,25 @@
 Telltale testnet subnet NetUID 762 (testnet only)
-2026-12-23 ~00:5x UTC  RegisterSubnet landed (attempt 47 after window opened)  tx 0xbe2d781f4a51f83371e713baa9d564901425ea5e4f8261051b9af67ba79f92d5
-StartCall  tx 0x267d88c2170db5d18b272252f73acca63490186353299abbf52691ef917bee2a
-SetHyperparameter max_burn=100000001 rao  tx 0x9574ce8be6683977132496e6b5c0483c55c3bbd243394db19d83e8a4a22adb6a
+2026-12-23 ~00:5x UTC  RegisterSubnet landed (attempt 47 after window opened)  block hash 0xbe2d781f4a51f83371e713baa9d564901425ea5e4f8261051b9af67ba79f92d5
+StartCall  block hash 0x267d88c2170db5d18b272252f73acca63490186353299abbf52691ef917bee2a
+SetHyperparameter max_burn=100000001 rao  block hash 0x9574ce8be6683977132496e6b5c0483c55c3bbd243394db19d83e8a4a22adb6a
 Registered validator v1 and miners m1,m2,m3 (burn about 0.1 TAO each); v1 staked 632.75 alpha
 Validator permit on v1 after the first epoch.
 SetWeights (commit-reveal, uids 2,3,4 = 0.905, 0.043, 0.052), committed at block 8720601, reveal expected about 03:10 UTC
-Timelocked SetChannelCommitment (netuid 762, mechid 0, channel 0, reveal round 35062901)  tx 0x75de563b1c...
+Timelocked SetChannelCommitment (netuid 762, mechid 0, channel 0, reveal round 35062901)  block hash 0x75de563b1c...
 2026-12-23 02:18 UTC  channel commitment READ BACK, revealed by the chain at block 8720655:
   data = canary/1:1:22f9ec9267c2be337eab226657159df67f17bfca347dfd27469bf799bee8e8e0
 2026-12-23 03:16 UTC  commit-reveal weights REVEALED on chain: {uid2: 0.9055, uid3: 0.0427, uid4: 0.0519} (matches the committed values)
 2026-12-23 03:3x UTC  registered v2, v3 (validators) and m4 to m10 (miners): 14 neurons on netuid 762 (owner + 3 validators + 10 miners). v2 staked about 51 alpha, v3 about 43 alpha. Validator permits expected after the next epoch.
 2026-12-23 03:5x UTC  live round by v1: 10 miner servers (local ports 8201-8210) behind btauth, signed requests 200 for all, unsigned request refused 401.
   scores m1 0.403 (good, first), m6 0.101 (gamer), m3 0.030 (copier), all others 0. Three miners share the same good bait so only the first one scores (novelty penalty), a simulation artifact.
-  SetWeights by v1 (commit-reveal): tx 0x268abba1be034adcd0dc1380e0438430168b681bbb7626519ba022912b89f8e9, uids [2,3,4,7..13], weights [0.591,0.04,0.049,0.04,0.04,0.079,0.04x4]
+  SetWeights by v1 (commit-reveal): block hash 0x268abba1be034adcd0dc1380e0438430168b681bbb7626519ba022912b89f8e9, uids [2,3,4,7..13], weights [0.591,0.04,0.049,0.04,0.04,0.079,0.04x4]
 2026-12-23 04:4x UTC  v1 weights revealed on chain (uids 2,3,4,7..13). v2 and v3 have validator permits.
-  v2 round: scores m1 0.364, m6 0.057, m3 0.030; SetWeights tx 0x54f72893f06b0e0c7de187233692c5a76fa781bb308b450e030c0f9b09065ce7
-  v3 round: scores m1 0.460, m6 0.330, m3 0.029; SetWeights tx 0x161efe95059c54f24170bdac43c75db146cd548ec67bbb7e2be09e26502f387e
+  v2 round: scores m1 0.364, m6 0.057, m3 0.030; SetWeights block hash 0x54f72893f06b0e0c7de187233692c5a76fa781bb308b450e030c0f9b09065ce7
+  v3 round: scores m1 0.460, m6 0.330, m3 0.029; SetWeights block hash 0x161efe95059c54f24170bdac43c75db146cd548ec67bbb7e2be09e26502f387e
   Finding: with v3's rotating detector the padded "gamer" bait (m6) reached 0.33 against 0.46 for good bait. Validators disagree on gamer, which is what stake-weighted consensus clips. Margin is thin.
 2026-12-23 04:5x to 05:0x UTC  live rounds with detector v1 and different bait per good miner (m1 good, m4 good2, m7 good3, m6 gamer, m9 gamer2, m3 and m8 copiers, m2 m5 m10 lazy)
-  v1 tx 0x3e29b1ebb2aa437f6e62113005f4a81be6df7d864c3802a8e159dbc56e0d0a22  weights good miners 0.229 0.268 0.468, gamers 0.005
-  v2 tx 0x5812bdedf8984dbf01c74354c3b3dca0ce11340758c555476b3b94b7792ed443
-  v3 tx 0x5ddd5906a95d7ee50a14a249c10c6eb83d78e8d1e2007e0cacc3eb021625e022
+  v1 block hash 0x3e29b1ebb2aa437f6e62113005f4a81be6df7d864c3802a8e159dbc56e0d0a22  weights good miners 0.229 0.268 0.468, gamers 0.005
+  v2 block hash 0x5812bdedf8984dbf01c74354c3b3dca0ce11340758c555476b3b94b7792ed443
+  v3 block hash 0x5ddd5906a95d7ee50a14a249c10c6eb83d78e8d1e2007e0cacc3eb021625e022
   scores: good miners 0.58 to 0.71 on all three validators, gamers 0.00 on all three, largest disagreement between validators on any miner 0.049.
   same miners scored offline with the old detector: padded m9 0.28 / 0.60 / 0.68 across the three validators (it beat good bait on two of them), padded m6 0.03 / 0.21 / 0.26, largest disagreement 0.40.
