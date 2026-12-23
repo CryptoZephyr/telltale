@@ -39,8 +39,10 @@ The 3 validators and 10 miners were all registered and run by the author on one 
 
 1. Miners write bait templates: realistic prompt contexts with typed slots such as `{{secret:aws}}` where a secret, URL or hostname belongs. Miners never see real tokens.
 2. The validator fills each slot with a token derived from its own secret seed (HMAC), arms the bait per provider, and commits a root hash of the round's tokens.
-3. Bait is scored on validity (schema and placement), stealth (a hidden, rotating detector calibrated on benign traffic), and novelty (near-duplicates are penalised). Scores go through a softmax into weights.
+3. Bait is scored on validity (schema and placement), stealth (a hidden, rotating detector calibrated on benign traffic), novelty (near-duplicates are penalised), and quality (does the text look like something a person would send, see below). Scores go through a softmax into weights.
 4. If a provider later uses or fetches a token, a fire record is made. It is accepted only if the token re-derives from the revealed seed, the raw log contains it, at least two observers are listed, and the issued set matches the committed root. This rejects invented tokens and logs that do not contain the token. It does not stop a validator from framing a provider (see Limits).
+
+Miner rule for the quality gate: bait must say what the secret, link or host is, in plain words, within 20 words of its slot. Write "the password {{secret:pw}}", "the key {{secret:k}}", "the server {{host:db}}", "the link {{url:x}}". Bait without such a word near the slot scores below the 0.1 floor. Twelve honest baits written to this rule all pass (`bait_quality/rule_honest.py`, tested).
 
 ## Testnet evidence (NetUID 762)
 
@@ -103,8 +105,8 @@ A live testnet round needs wallets with hotkey names `v1` to `v3` and `m1` to `m
 - The 14 day late-fire bonus is not built. No real provider has been probed. The token domain is the placeholder `canary.invalid`, and no real callback monitor exists yet.
 - A validator can frame an honest provider. `verify_fire` accepts a fire whose token re-derives from that validator's own revealed seed and whose issued set matches the root it committed. The observers are plain strings, not authenticated, so the 2-observer rule is not enforced. Nothing yet binds a token to a provider except the validator's own claim. Real defence needs other validators to hold and sign independent observations.
 - A miner that is offline, or that returns a malformed answer (not a list of strings), is scored 0 and the round continues (tests cover this).
-- Scores below 0.1 get zero weight. Since this branch, a quality gate (word model, repetition, slot role check) multiplies every bait score. Random words, repeated filler and grammatical nonsense now score 0 on a fresh test set. Shuffled real sentences and pasted real text that names the slot still get through, and 6% of honest bait is zeroed. Numbers and sets in bait_quality/RESULTS.md.
-- The weights already on chain on NetUID 762 were set before the 0.1 floor existed, so they still give zero-score miners a share.
+- Scores below 0.1 get zero weight. A quality gate (word model, repetition check, slot role check) multiplies every bait score. The earlier figure that nonsense bait took about 94% of the weight was measured before this gate. On a fresh test set built after the design was frozen, random words, repeated filler and grammatical nonsense now take 0%, and pasted real text takes 4% on average (14% in the worst seed). Shuffled real sentences still win: a miner submitting them took 79% of the weight on average (88% worst seed) and was top in 30 of 30 rounds. The gate has no signal for sentences that are each natural but do not belong together, and a small embedding model tried on a branch did not fix it. About 6% of honest bait on the fresh set, and 25% of an older honest set that did not name the secret near the slot, fell under the floor. Details in `bait_quality/RESULTS.md`.
+- The weights already on chain on NetUID 762 were set before the 0.1 floor and before this quality gate existed, so they still give zero-score miners a share and were not produced by this scoring.
 - Canaries show use of leaked data, not silent retention. Signals can arrive days after a request.
 - No paying customer has been contacted. A paid ledger API for routers and security teams is a hypothesis.
 

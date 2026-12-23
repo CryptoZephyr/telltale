@@ -1,55 +1,59 @@
-('fund cn_owner', 'works', '0x25329d7c8dc292786ab989ebad170d7e76e3619329dacc2537bbf1d59411b8b3')
-('fund cn_validator', 'works', '0x60a61d69797c88351385af23a934a89767aaf9fcc10e99a400513f9784e333e8')
-('fund cn_miner_good', 'works', '0x5d0541d839096d9361551ba48d5610204bff2ef47fadfaee31b63aaab8b2b76f')
-('fund cn_miner_lazy', 'works', '0x8166723fbf4d7d795ae03836e8b8446d99ff6d248b7122a0595e96e06390999f')
-('fund cn_miner_copier', 'works', '0xd9ee02b94372c9b4ddaf77e6873bacff910e32a65da6c06522aad64341c8ca8a')
-('register subnet', 'works', '0x4e2b7dac5c45187cb7e81b213aaa976f5f93b4a30adaa8212600b565fda480dd')
+('fund cn_owner', 'works', '0x26532dbebd65c4976b10a204f14f1dc60d752458b470f5886918c04e533fe366')
+('fund cn_validator', 'works', '0x051e1b36bc3fc617e2b859a79274729555121176fbd2bc2cbba80f3eb34c1691')
+('fund cn_miner_good', 'works', '0xa19c697b076ac2a9b87265d1169088750d80248da2a3de72bbfbf234b53112b9')
+('fund cn_miner_lazy', 'works', '0x22488951647d5624655e4045a64596e48617b3999fcdf60059cca00330c0e249')
+('fund cn_miner_copier', 'works', '0xc91357133aa7b549ca2c0a464ebf50b3f120e0324495f9a4815b0676093bf10c')
+('register subnet', 'works', '0x0506b7f32f9ee1d14c8bb2bdca32845ff6d6372142ecc06865b86754abb8d2a3')
 ('netuid', 'works', '2')
-('start call', 'works', '0x5d97786fc7864c950840df2914b2b06230aab2f4f0a7cafada7305827ea79df0')
-('commit-reveal off (localnet has no drand) (try 17)', 'works', '0x4deb657a30ecef2966f17d0214b985ca4897d0872973e7f28e00c29400f6f25e')
-('register validator', 'works', '0x96f639786abea172f6bcf37ec023d577f338b5a3eb8f525db8adb2c6cc7d71dd')
-('register miner good (try 5)', 'works', '0xf638a7357cc0435ed7c387949d0d5313de3653f28004d82a7295fe36adee99ee')
-('register miner lazy', 'works', '0x5dda0f4ec97163f1c82db68ad2898be47defcba0b9527833cc6779fbd9151159')
-('register miner copier (try 2)', 'works', '0x2bdee856d15c3c331b10d359b359bca4245058fb79af219deea5a7570e20b2f8')
-('stake validator', 'works', '0xf1d24800cebc4abd532a10abb88672f6318eea85b72095015e540cab2364379d')
+('start call', 'works', '0xc1e7b26b7d0b69ef42acbf31e5b8e2cac996766bf078170e6df1edd21575fe57')
+('commit-reveal off (localnet has no drand) (try 4)', 'works', '0x8464f4d2343735cd3a9b66c4acd79f7e11af1213a059e936f80768ed0406c858')
+('register validator', 'works', '0x3c03769af36d3fb1bfb463cde40d2f1053abd894e5a5caeef65f43de24054f6a')
+('register miner good (try 2)', 'works', '0xe9b9dcec0f6f856fada7bfa18622d584de6a6a13a0e78b190d8176ee13ddf5d1')
+('register miner lazy (try 3)', 'works', '0xa3614e4a05c5ded879699eed8643573c45739fe1451da179f5216f0c1ca4137f')
+('register miner copier (try 3)', 'works', '0x6b259ae15391a9504a9aedc2011d564a5f443581b5048c71224ce3757a3fb5e2')
+('stake validator', 'works', '0x19afba4d2cb32a29c1e410c19934db5410f080b25610cc4b92e8629209905c6b')
 ('metagraph has validator and 3 miners', 'works', '5')
 ('signed request to miner good', 'works', '200, 4 baits')
 ('signed request to miner lazy', 'works', '200, 4 baits')
 ('signed request to miner copier', 'works', '200, 4 baits')
 ('unsigned request refused', 'works', '401')
-('scores', 'works', "{'good': 0.593, 'lazy': 0.0, 'copier': 0.033}")
-('commitment on chain (mechid 0)', 'works', '0x439974a031722b952b8e3bee1012d5e6bee0050d0c688f9f60f47cb14c95ddc6')
-('commitment read back matches', 'works', "ChannelCommitment(block=454, deposit=τ0.000000000, data='canary/1:1:c0eb641db9282f9345e0e183938dbbabf746ec1461d8313010cb")
-('set_weights from scores', 'works', '0xbf338aae90bc9e3a62807e1f557cabbe05b2a9d401acc7135ff023084dd7564b')
+('scores', 'works', "{'good': 0.585, 'lazy': 0.0, 'copier': 0.033}")
+('commitment on chain (mechid 0)', 'works', '0x518bd354801c84d0a89716739036ef9d291d008eec8546ad79427fd6d6bb8724')
+('commitment read back matches', 'works', "ChannelCommitment(block=308, deposit=τ0.000000000, data='canary/1:1:7db7ffe9839877c25868a3ab0c3e650677ab2125973dbaf4c86c")
+('set_weights from scores', 'works', '0x212863b1a40b75e191661863535258906d1d75377d316136b5e6ea0263875fbb')
 ('weights on chain', 'works', '{1: {2: 1.0}}')
 ('simulated scraper fire attributed', 'works', 'scraper')
 ('fabricated fire rejected', 'works', '')
 
 | step | result | detail |
 |---|---|---|
-| fund cn_owner | works | 0x25329d7c8dc292786ab989ebad170d7e76e3619329dacc2537bbf1d59411b8b3 |
-| fund cn_validator | works | 0x60a61d69797c88351385af23a934a89767aaf9fcc10e99a400513f9784e333e8 |
-| fund cn_miner_good | works | 0x5d0541d839096d9361551ba48d5610204bff2ef47fadfaee31b63aaab8b2b76f |
-| fund cn_miner_lazy | works | 0x8166723fbf4d7d795ae03836e8b8446d99ff6d248b7122a0595e96e06390999f |
-| fund cn_miner_copier | works | 0xd9ee02b94372c9b4ddaf77e6873bacff910e32a65da6c06522aad64341c8ca8a |
-| register subnet | works | 0x4e2b7dac5c45187cb7e81b213aaa976f5f93b4a30adaa8212600b565fda480dd |
+| fund cn_owner | works | 0x26532dbebd65c4976b10a204f14f1dc60d752458b470f5886918c04e533fe366 |
+| fund cn_validator | works | 0x051e1b36bc3fc617e2b859a79274729555121176fbd2bc2cbba80f3eb34c1691 |
+| fund cn_miner_good | works | 0xa19c697b076ac2a9b87265d1169088750d80248da2a3de72bbfbf234b53112b9 |
+| fund cn_miner_lazy | works | 0x22488951647d5624655e4045a64596e48617b3999fcdf60059cca00330c0e249 |
+| fund cn_miner_copier | works | 0xc91357133aa7b549ca2c0a464ebf50b3f120e0324495f9a4815b0676093bf10c |
+| register subnet | works | 0x0506b7f32f9ee1d14c8bb2bdca32845ff6d6372142ecc06865b86754abb8d2a3 |
 | netuid | works | 2 |
-| start call | works | 0x5d97786fc7864c950840df2914b2b06230aab2f4f0a7cafada7305827ea79df0 |
-| commit-reveal off (localnet has no drand) (try 17) | works | 0x4deb657a30ecef2966f17d0214b985ca4897d0872973e7f28e00c29400f6f25e |
-| register validator | works | 0x96f639786abea172f6bcf37ec023d577f338b5a3eb8f525db8adb2c6cc7d71dd |
-| register miner good (try 5) | works | 0xf638a7357cc0435ed7c387949d0d5313de3653f28004d82a7295fe36adee99ee |
-| register miner lazy | works | 0x5dda0f4ec97163f1c82db68ad2898be47defcba0b9527833cc6779fbd9151159 |
-| register miner copier (try 2) | works | 0x2bdee856d15c3c331b10d359b359bca4245058fb79af219deea5a7570e20b2f8 |
-| stake validator | works | 0xf1d24800cebc4abd532a10abb88672f6318eea85b72095015e540cab2364379d |
+| start call | works | 0xc1e7b26b7d0b69ef42acbf31e5b8e2cac996766bf078170e6df1edd21575fe57 |
+| commit-reveal off (localnet has no drand) (try 4) | works | 0x8464f4d2343735cd3a9b66c4acd79f7e11af1213a059e936f80768ed0406c858 |
+| register validator | works | 0x3c03769af36d3fb1bfb463cde40d2f1053abd894e5a5caeef65f43de24054f6a |
+| register miner good (try 2) | works | 0xe9b9dcec0f6f856fada7bfa18622d584de6a6a13a0e78b190d8176ee13ddf5d1 |
+| register miner lazy (try 3) | works | 0xa3614e4a05c5ded879699eed8643573c45739fe1451da179f5216f0c1ca4137f |
+| register miner copier (try 3) | works | 0x6b259ae15391a9504a9aedc2011d564a5f443581b5048c71224ce3757a3fb5e2 |
+| stake validator | works | 0x19afba4d2cb32a29c1e410c19934db5410f080b25610cc4b92e8629209905c6b |
 | metagraph has validator and 3 miners | works | 5 |
 | signed request to miner good | works | 200, 4 baits |
 | signed request to miner lazy | works | 200, 4 baits |
 | signed request to miner copier | works | 200, 4 baits |
 | unsigned request refused | works | 401 |
-| scores | works | {'good': 0.593, 'lazy': 0.0, 'copier': 0.033} |
-| commitment on chain (mechid 0) | works | 0x439974a031722b952b8e3bee1012d5e6bee0050d0c688f9f60f47cb14c95ddc6 |
-| commitment read back matches | works | ChannelCommitment(block=454, deposit=τ0.000000000, data='canary/1:1:c0eb641db9282f9345e0e183938dbbabf746ec1461d8313010cb |
-| set_weights from scores | works | 0xbf338aae90bc9e3a62807e1f557cabbe05b2a9d401acc7135ff023084dd7564b |
+| scores | works | {'good': 0.585, 'lazy': 0.0, 'copier': 0.033} |
+| commitment on chain (mechid 0) | works | 0x518bd354801c84d0a89716739036ef9d291d008eec8546ad79427fd6d6bb8724 |
+| commitment read back matches | works | ChannelCommitment(block=308, deposit=τ0.000000000, data='canary/1:1:7db7ffe9839877c25868a3ab0c3e650677ab2125973dbaf4c86c |
+| set_weights from scores | works | 0x212863b1a40b75e191661863535258906d1d75377d316136b5e6ea0263875fbb |
 | weights on chain | works | {1: {2: 1.0}} |
 | simulated scraper fire attributed | works | scraper |
 | fabricated fire rejected | works |  |
+
+real	1m45.633s
+user	0m2.649s
+sys	0m0.239s

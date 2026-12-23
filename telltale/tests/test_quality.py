@@ -26,3 +26,10 @@ def test_nonsense_miner_no_longer_wins():
     ms["junk"] = junk
     w = scoring.softmax(scoring.round_scores(ms, sim.BENIGN, SEED, 1, {}))
     assert w["junk"] == 0.0 and w["good"] == max(w.values())
+
+
+def test_bait_written_to_the_miner_rule_passes_the_gate():
+    from bait_quality.rule_honest import RULE_HONEST
+    from telltale import baits
+    assert all(baits.validity(t) > 0 for t in RULE_HONEST)
+    assert all(quality.quality(t) >= 0.9 for t in RULE_HONEST)
