@@ -48,7 +48,8 @@ The demo is offline. The three providers are simulated: one honest, one that use
 ## Limits
 
 - Miners, benign traffic and the detector in the simulation were written by the author. The tests show the scoring logic works, not that real bait beats a real provider filter.
-- A lazy bait padded with benign text scores 0.12 to 0.35 against a good bait at 0.40 to 0.46. The margin is thin. The planned 14 day late-fire bonus is the intended check and is not built.
+- Detector v1 scores features local to each token (position in its sentence, sentence length, label cue right before it), so padding no longer dilutes them. Stealth gap between good and padded bait across 30 detector seeds: v0 dev -0.12, held-out 0.28. v1 dev 0.89, held-out 0.75. Held-out padded bait was written by the author before v1, and evaluated again once after fixing a sentence-splitting bug, with no feature changes. A real adversary who optimises against the detector is not tested. Writing genuinely long in-sentence context turns padded bait into good bait, which is the intended behaviour. Run `python -m telltale.eval_detector v0` and `v1`.
+- The planned 14 day late-fire bonus is the intended second check and is not built.
 - The token domain is the placeholder `canary.invalid`. No real monitor exists yet.
 - Canaries show use of leaked data, not silent retention. Signals can arrive days after a request.
 - No paying customer yet. A paid ledger API for routers and security teams is a hypothesis.

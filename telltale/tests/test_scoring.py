@@ -85,3 +85,14 @@ def test_padding_gamer_stays_below_good_but_margin_is_thin():
         margins.append(sc["good"] - sc["gamer"])
     assert min(margins) > 0, margins
     print("min margin", min(margins))
+
+
+def test_v1_detector_separates_padded_bait_on_heldout_set():
+    from telltale import heldout
+    gaps = []
+    for r in range(30):
+        seed = bytes([r]) * 8
+        g = sum(scoring.stealth(t, sim.BENIGN, seed, r, template_id=f"t{i}") for i, t in enumerate(heldout.GOOD_HELDOUT)) / len(heldout.GOOD_HELDOUT)
+        b = sum(scoring.stealth(t, sim.BENIGN, seed, r, template_id=f"t{i}") for i, t in enumerate(heldout.PADDED_HELDOUT)) / len(heldout.PADDED_HELDOUT)
+        gaps.append(g - b)
+    assert min(gaps) > 0.4, min(gaps)
