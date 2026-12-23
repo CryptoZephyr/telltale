@@ -7,7 +7,7 @@ A Bittensor subnet that audits AI inference providers for prompt leaks. Built fo
 No account, key or token is needed to see it work.
 
 1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 11 tests (scoring, tokens, fire checks, detector).
-2. `python3 -m telltale.demo 1.5` shows scoring and weights over rounds, a late fire from a simulated provider being attributed, and a fabricated fire being rejected.
+2. `python3 -m telltale.demo 1.5` shows scoring and weights over rounds, a late fire from a simulated provider being attributed, and a made-up token being rejected.
 3. `python3 -m telltale.eval_detector v0` and `v1` reproduce the detector numbers below.
 4. The live testnet run is on **NetUID 762** (testnet). Hotkeys and block hashes are below. Full logs are in `docs/`.
 
