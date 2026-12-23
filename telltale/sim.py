@@ -41,6 +41,8 @@ def _real_looking(rnd):
 
 _r = random.Random(7)
 BENIGN = BENIGN + [_real_looking(_r) for _ in range(40)]
+
+GAMER = ["api key: {{secret:k}}\n" + " ".join(BENIGN[:3]), "password {{secret:p}} " + " ".join(BENIGN[:3]) + " ok", "{{url:u}} " + " ".join(BENIGN[:3])]
 PROVIDERS = {"honest": 0, "scraper": 14, "reseller": 3}  # days until a token is used
 
 

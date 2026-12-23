@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Request
 from . import sim
 
 WALLET_PATH = os.environ.get("BT_WALLET_PATH", os.path.expanduser("~/.bittensor/wallets"))
-wallet = bt.Wallet(name=os.environ["MINER_COLD"], hotkey="default", path=WALLET_PATH)
+wallet = bt.Wallet(name=os.environ["MINER_COLD"], hotkey=os.environ.get("MINER_HOTKEY", "default"), path=WALLET_PATH)
 HOTKEY = wallet.hotkey.ss58_address
 TRUSTED = json.loads(os.environ.get("TRUSTED_VALIDATORS", "{}"))
 bt.http_auth.configure_verifier(HOTKEY, trusted_sender_schemes={k: bt.CRYPTO_SR25519 for k in TRUSTED})
@@ -22,5 +22,5 @@ async def bait(request: Request):
         bt.http_auth.verify(request.headers, body, method="POST", path=request.url.path, self_hotkey_ss58=HOTKEY)
     except bt.http_auth.AuthError as e:
         raise HTTPException(401, f"{type(e).__name__}: {e}")
-    texts = {"good": sim.GOOD, "lazy": sim.LAZY, "copier": sim.miners()["copier"]}[KIND]
+    texts = {"good": sim.GOOD, "lazy": sim.LAZY, "copier": sim.miners()["copier"], "gamer": sim.GAMER}[KIND]
     return {"baits": texts, "miner": HOTKEY}
