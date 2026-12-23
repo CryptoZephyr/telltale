@@ -121,7 +121,8 @@ def test_malformed_miner_answers_do_not_crash_a_round():
     assert sc["good"] > 0.1
     for k in ("none", "dict", "ints", "str", "empty"):
         assert sc[k] == 0.0
-    assert 0.0 < sc["mixed"] < sc["good"]
+    alone = scoring.round_scores({"x": [sim.GOOD_B[0]]}, sim.BENIGN, SEED, 1, {})["x"]
+    assert 0.0 < sc["mixed"] < alone  # two of its three answers score zero
     w = scoring.softmax(sc)
     assert w["none"] == w["dict"] == w["ints"] == 0.0
 
