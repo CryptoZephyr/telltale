@@ -33,11 +33,11 @@ def clean_answer(texts):
 
 
 def fetch_baits(resp):
-    """Bait list from an HTTP response. None (miner offline), a bad status, or a body that isn't the expected JSON gives []."""
+    """Bait list from an HTTP response. None (miner offline), a bad status, or a body that isn't the expected JSON, or a "baits" value that isn't a list, gives [] and non-string entries become empty strings."""
     try:
         if resp is None or resp.status_code != 200:
             return []
-        return resp.json()["baits"]
+        return clean_answer(resp.json()["baits"])
     except Exception:
         return []
 

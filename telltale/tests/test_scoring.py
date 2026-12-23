@@ -137,3 +137,16 @@ def test_fetch_baits_handles_offline_and_bad_replies():
     assert scoring.fetch_baits(R(200, ValueError("not json"))) == []
     assert scoring.fetch_baits(R(200, [1, 2])) == []
     assert scoring.fetch_baits(R(200, {"baits": ["x"]})) == ["x"]
+
+
+def test_fetch_baits_rejects_non_list_baits_values():
+    class R:
+        status_code = 200
+        def __init__(self, body): self._b = body
+        def json(self): return self._b
+    assert scoring.fetch_baits(R({"baits": None})) == []
+    assert scoring.fetch_baits(R({"baits": 5})) == []
+    assert scoring.fetch_baits(R({"baits": {"a": 1}})) == []
+    assert scoring.fetch_baits(R({"baits": ["x", 3, None]})) == ["x", "", ""]
+    sc = scoring.round_scores({"a": scoring.fetch_baits(R({"baits": None})), "g": sim.GOOD}, sim.BENIGN, SEED, 1, {})
+    assert sc["a"] == 0.0 and sc["g"] > 0.1

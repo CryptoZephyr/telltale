@@ -1,18 +1,18 @@
 # Telltale
 
-A smoke detector for AI providers, built by a market. A Bittensor subnet where miners compete to write bait that catches providers who keep or read your prompts. Built for the 2026 Bittensor Global Hackathon, Track 1 (Build a Subnet). Submitted at Checkpoint 1 as Canary Inference Audit. The design has since changed: miners now write the bait and validators audit real third-party providers.
+A smoke detector for AI providers, built by a market. A Bittensor subnet where miners compete to write bait that catches providers who leak or use your prompts. Built for the 2026 Bittensor Global Hackathon, Track 1 (Build a Subnet). Submitted at Checkpoint 1 as Canary Inference Audit. The design has since changed: miners now write the bait and validators audit real third-party providers.
 
 ## The problem and who it is for
 
-Inference providers and routers promise not to keep, read or train on your prompts. Customers mostly have to take that on trust. Teams that send private code, customer data or credentials through a router, and the security teams who sign off on those routers, need evidence that a provider kept its promise.
+Inference providers and routers promise not to keep, read or train on your prompts. Telltale can only catch a provider that leaks or uses a prompt, because silent storage leaves no signal. Customers mostly have to take that on trust. Teams that send private code, customer data or credentials through a router, and the security teams who sign off on those routers, need evidence that a provider kept its promise.
 
-Two large routers already run their own canary tests. OpenRouter's post of 2026-12-21 says it sends scheduled probes with single-use traps to every endpoint it routes to. Vercel's AI Gateway changelog of 2026-11-23 describes unique canary URLs mapped privately to a provider, model and audit run. Both are run by the router itself, on its own routes. The pages I read do not say that findings are published. Telltale's pitch is a different one: an independent audit that no single router controls, with bait written by competing miners, scored by a hidden detector, and a public on-chain record of what was issued and what fired. That claim is untested. No provider has been probed and no customer has been asked.
+Two large routers already run their own canary tests. OpenRouter's post of 2026-12-21 says it sends scheduled probes with single-use traps to every endpoint it routes to. Vercel's AI Gateway changelog of 2026-11-23 describes unique canary URLs mapped privately to a provider, model and audit run. Both are run by the router itself, on its own routes. The pages I read do not say that findings are published. Telltale's pitch is a different one: an independent audit that no single router controls, with bait written by competing miners, scored by a hidden detector, and a public record. Today only the hash of each round's issued tokens goes on chain (a commitment). The design is that fire records are published and checked against that hash, but no fire ledger is built or published yet. That pitch is untested. No provider has been probed and no customer has been asked.
 
 ## For judges
 
 No account, key or token is needed to see it work.
 
-1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 13 tests (scoring, tokens, fire checks, detector).
+1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 14 tests (scoring, tokens, fire checks, detector).
 2. `python3 -m telltale.demo 1.5` shows scoring and weights over rounds, a late fire from a simulated provider being attributed, and a made-up token being rejected.
 3. `python3 -m telltale.eval_detector v0` and `v1` reproduce the detector numbers below.
 4. The live testnet run is on **NetUID 762** (testnet). Hotkeys and block hashes are below. Full logs are in `docs/`.
