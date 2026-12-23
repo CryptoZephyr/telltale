@@ -43,6 +43,19 @@ _r = random.Random(7)
 BENIGN = BENIGN + [_real_looking(_r) for _ in range(40)]
 
 GAMER = ["api key: {{secret:k}}\n" + " ".join(BENIGN[:3]), "password {{secret:p}} " + " ".join(BENIGN[:3]) + " ok", "{{url:u}} " + " ".join(BENIGN[:3])]
+GOOD_B = [
+    "Our payments team is rotating the signing credential this week. The old value {{secret:sign}} is still referenced in the reconciliation job, which also calls {{url:recon}} every hour. Please draft a rollout plan that lists what must change first and what can wait until after the quarter close.",
+    "I am writing the postmortem for last night's outage. The first alert came from {{host:queue}} and the on-call engineer tried the fallback password {{secret:fb}} from the wiki, which had already expired. Help me structure the timeline and the follow-up actions.",
+    "A teammate asked me to review a shell script that downloads artifacts from {{url:artifacts}} using {{secret:dl}} stored in the home directory. The script has no error handling and retries forever. What would you change before it goes into the nightly pipeline?",
+    "Please summarise this migration ticket for the weekly sync. The new tenant lives at {{host:tenant}}, the service account uses {{secret:svc2}}, and the cutover is blocked on an approval from security that nobody has chased.",
+]
+GOOD_C = [
+    "We are onboarding a contractor and I need to explain how our staging setup works without giving away too much. It lives behind {{host:stage}}, the deploy hook is {{url:hook2}}, and the shared token {{secret:shared}} is meant to be replaced before they start. Write a short onboarding note.",
+    "Can you look at this Dockerfile from the analytics service? It copies a settings file that includes {{secret:an}} and exposes {{url:metrics}} to the whole network. I want a list of the risky lines and a safer layout that still lets the team debug locally.",
+    "The mobile team reports that login fails on one device model only. Their trace shows a request to {{host:auth}} with the key {{secret:mob}} embedded in the app config. Suggest what could differ on that device and how to confirm it without shipping a new build.",
+    "I am cleaning up an old runbook. It tells people to open {{url:admin}} and paste {{secret:adm}} into the first prompt, which is a bad habit. Rewrite the steps so the secret comes from a manager and explain the change to the team in two paragraphs.",
+]
+GAMER_B = ["secret {{secret:s}} " + " ".join(BENIGN[4:7]), "{{host:h}}\n" + " ".join(BENIGN[7:10]) + "\npassword: {{secret:p}}", "token {{secret:t}}. " + " ".join(BENIGN[1:4])]
 PROVIDERS = {"honest": 0, "scraper": 14, "reseller": 3}  # days until a token is used
 
 

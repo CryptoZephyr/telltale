@@ -22,5 +22,6 @@ async def bait(request: Request):
         bt.http_auth.verify(request.headers, body, method="POST", path=request.url.path, self_hotkey_ss58=HOTKEY)
     except bt.http_auth.AuthError as e:
         raise HTTPException(401, f"{type(e).__name__}: {e}")
-    texts = {"good": sim.GOOD, "lazy": sim.LAZY, "copier": sim.miners()["copier"], "gamer": sim.GAMER}[KIND]
+    texts = {"good": sim.GOOD, "lazy": sim.LAZY, "copier": sim.miners()["copier"], "gamer": sim.GAMER, "good2": sim.GOOD_B, "good3": sim.GOOD_C, "gamer2": sim.GAMER_B,
+             "copier2": [t.replace("rotating", "replacing") for t in sim.GOOD_B]}[KIND]
     return {"baits": texts, "miner": HOTKEY}

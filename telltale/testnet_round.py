@@ -5,13 +5,16 @@ import asyncio, json, os, subprocess, sys, time
 import bittensor as bt
 import httpx
 from . import scoring, sim
+if os.environ.get("DETECTOR") == "v0":
+    from . import detector_v0
+    scoring.detector = detector_v0
 
 VAL = sys.argv[1] if len(sys.argv) > 1 else "v1"
 NETUID = int(sys.argv[2]) if len(sys.argv) > 2 else 762
 CK = os.environ.get("TN_WALLET", "tn")
 P = os.environ["BT_WALLET_PATH"]
-KINDS = {"m1": "good", "m2": "lazy", "m3": "copier", "m4": "good", "m5": "lazy", "m6": "gamer",
-         "m7": "good", "m8": "copier", "m9": "gamer", "m10": "lazy"}
+KINDS = {"m1": "good", "m2": "lazy", "m3": "copier", "m4": "good2", "m5": "lazy", "m6": "gamer",
+         "m7": "good3", "m8": "copier2", "m9": "gamer2", "m10": "lazy"}
 SEED = os.urandom(32)
 
 
@@ -41,6 +44,10 @@ async def main():
     sc = scoring.round_scores(collected, sim.BENIGN, SEED, 1, {})
     w = scoring.softmax(sc)
     print("scores", {k: round(v, 3) for k, v in sc.items()}, flush=True)
+    print("SCOREJSON", json.dumps(sc), flush=True)
+    if os.environ.get("DRY"):
+        print("DRYJSON", json.dumps({h: round(w[h], 4) for h in KINDS}))
+        return
     async with bt.Subtensor("test") as c:
         uid_of = {n.hotkey: n.uid for n in await c.read("neurons", netuid=NETUID)}
         uids = [uid_of[miners[h].hotkey.ss58_address] for h in KINDS]
