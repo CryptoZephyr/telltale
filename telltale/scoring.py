@@ -1,6 +1,6 @@
-"""Round score = validity x stealth x novelty, then softmax to weights."""
+"""Round score = validity x stealth x novelty x quality, then softmax to weights."""
 import math, re
-from . import baits, detector, tokens
+from . import baits, detector, quality, tokens
 
 
 def _shingles(text, k=4):
@@ -56,13 +56,13 @@ def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict):
                 per.append(0.0)
                 continue
             seen = others + [x for j, x in enumerate(texts) if j < i]
-            per.append(v * stealth(t, benign, seed, round_id, template_id=f"{hk}:{i}") * novelty(t, seen))
+            per.append(v * stealth(t, benign, seed, round_id, template_id=f"{hk}:{i}") * novelty(t, seen) * quality.quality(t))
         out[hk] = sum(per) / len(per) if per else 0.0
         earlier += texts
     return out
 
 
-FLOOR = 0.1  # scores below this get zero weight. Stops empty miners. Nonsense bait can still score high, see README limits
+FLOOR = 0.1  # scores below this get zero weight. Stops empty miners. Nonsense bait is handled by quality.py, see README limits
 
 
 def softmax(scores: dict, temp=0.15, floor=FLOOR):
