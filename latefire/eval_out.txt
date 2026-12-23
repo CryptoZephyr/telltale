@@ -1,0 +1,10 @@
+P4 shuffled attacker weight, last 7 days of 28, mean of 6 seeds (with bonus / without bonus)
+p     d=0             d=0.25          d=0.5           d=0.75          d=1.0           
+0.25  0.55/0.56       0.56/0.56       0.47/0.56       0.38/0.56       0.22/0.56       
+0.5   0.56/0.56       0.56/0.56       0.56/0.56       0.49/0.56       0.22/0.56       
+1.0   0.56/0.56       0.56/0.56       0.56/0.56       0.50/0.56       0.22/0.56       
+
+P1c collusion: friend is the shuffled attacker, no provider ever fires (p=0)
+none             attacker weight 0.56 (no bonus 0.56)
+lone v3          attacker weight 0.56 (no bonus 0.56)
+v2+v3 collude    attacker weight 0.87 (no bonus 0.56)

@@ -42,9 +42,12 @@ def fetch_baits(resp):
         return []
 
 
-def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict):
-    """miner_baits: {hotkey: [bait text, ...]}; prior: {hotkey: [older texts]} from all miners."""
+def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict, order=None, detail=None):
+    """miner_baits: {hotkey: [bait text, ...]}; prior: {hotkey: [older texts]} from all miners.
+    order: hotkeys in credit order, earliest commit first (see latefire.credit_order). Default is the dict order, which a miner can influence, so live rounds should pass it."""
     out = {}
+    if order is not None:
+        miner_baits = {hk: miner_baits[hk] for hk in order if hk in miner_baits} | {hk: v for hk, v in miner_baits.items() if hk not in order}
     earlier = [t for ts in prior.values() for t in ts]  # bait the network already saw
     for hk, texts in miner_baits.items():
         texts = clean_answer(texts)
@@ -58,6 +61,8 @@ def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict):
             seen = others + [x for j, x in enumerate(texts) if j < i]
             per.append(v * stealth(t, benign, seed, round_id, template_id=f"{hk}:{i}") * novelty(t, seen) * quality.quality(t))
         out[hk] = sum(per) / len(per) if per else 0.0
+        if detail is not None:
+            detail[hk] = per
         earlier += texts
     return out
 
