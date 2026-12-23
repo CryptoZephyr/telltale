@@ -1,55 +1,55 @@
-('fund cn_owner', 'works', '0xf1c116d326e697724950e2fc4d6e757c7fd780c6630ebd4e4f016d0155ccd20c')
-('fund cn_validator', 'works', '0x0958074f1fb7349480e54b2732fdd548012fc280601b46bdf465bca2dcf67ca8')
-('fund cn_miner_good', 'works', '0xcbc9185f5ab146fbb4beab3d6cdedb537d35f0449b5e33b6aee7327cb5416f7a')
-('fund cn_miner_lazy', 'works', '0xfd53aaef47b6a53d4ce4ccb3f7d66b81d5bf177ec1117964c0ee4f07e2cec096')
-('fund cn_miner_copier', 'works', '0xf1e2b16c57a9eeaa869a3bae5a675cd6d54af72bc7cfe954a893eab18495595b')
-('register subnet', 'works', '0xd5c143ec09e32cfab99c0da9885c14f48d95fd17a083607882afd3ff7292588c')
+('fund cn_owner', 'works', '0xeff3b96f745fbfa76f6ac6dfd1f2e429efe07e39f89602b8bb0b5559361a4979')
+('fund cn_validator', 'works', '0x6e3b3310166798d33a2abca826ec848da3bd1817435d855bedfd5ccc6532b8aa')
+('fund cn_miner_good', 'works', '0x8629b503cd06be770793f003f6810da93c858296374f7685dcf45807b0d715b6')
+('fund cn_miner_lazy', 'works', '0xdca43483cd5716a808de3ab3d3f7640735d772347fa390f2fed359e316795bd8')
+('fund cn_miner_copier', 'works', '0xe89c2d73efa561f77dfdd89a16f1bc12b57e7b30168cb4ae51fad1b8d84e5203')
+('register subnet', 'works', '0xc171fad34ca1e5d5e95d4a234011697dbc199e4c57ce46d99da2b354ef48ecef')
 ('netuid', 'works', '2')
-('start call', 'works', '0x7b6faf53c3a69c9f4c437103d7e9feca838eb748c098f7ba905b2dc893649651')
-('commit-reveal off (localnet has no drand) (try 4)', 'works', '0x020710db2af3e30d9aad0c7c4152758457daf04785f9e5bfe622c4eb9ff3a50c')
-('register validator (try 4)', 'works', '0x728a706b7f76de5bb64b8343062d69013e306dda5654f35f021b3dcd57b13d1d')
-('register miner good (try 3)', 'works', '0x60c50f5d759799a870d1639f88b107a855c74915790c49ba2f1eb829b6209ddf')
-('register miner lazy (try 3)', 'works', '0xdbfd631636b7fa8e3b07bcfaf527abc5c1b75d02d2fa76f2567b08b8fa24cd8c')
-('register miner copier (try 3)', 'works', '0x0894cce5f60f8153f21a572179fdb98435f66d49929fc055204b2e2b6a652f15')
-('stake validator', 'works', '0x40bf5e88c00f072f3e239e2189381517797718d1a0b0cc996c36169fa5ed8e13')
+('start call', 'works', '0xac4fb416f1ebc56020270a0ebe095181faa8c4fadc6a7ee1b566010bd613c207')
+('commit-reveal off (localnet has no drand) (try 5)', 'works', '0xf18148e7e1860d1d3fbca41eb842504ad8907724f7db1a28d90bfc7427c2fe79')
+('register validator (try 2)', 'works', '0xf75a29ab040c389fbc47f7fa9cfe29aadb1e89bdaf2c028fae12757e5703594a')
+('register miner good (try 3)', 'works', '0xfdcc133e5c118e40e256d7bbdfee3525aa75b328a0b6be43d37c77f5b7d19ad4')
+('register miner lazy (try 3)', 'works', '0x505fd0872d6bd1e676103fc31689724d9aaea04afb1ae148350aeb45121c8908')
+('register miner copier', 'works', '0x85dfbfca7519227982ab49eacae44021d2f314d497a9924005fb8b27fd7782a0')
+('stake validator', 'works', '0x0ee4ddbaeb516592caab6877c2052e6bcc4e75a1a380be9f8d39ee7185193d35')
 ('metagraph has validator and 3 miners', 'works', '5')
 ('signed request to miner good', 'works', '200, 4 baits')
 ('signed request to miner lazy', 'works', '200, 4 baits')
 ('signed request to miner copier', 'works', '200, 4 baits')
 ('unsigned request refused', 'works', '401')
-('scores', 'works', "{'good': 0.457, 'lazy': 0.0, 'copier': 0.029}")
-('commitment on chain (mechid 0)', 'works', '0x58254c9b72b5c2c37b53f2429448f09c62cc61fb5617cdf1c2014289de12167d')
-('commitment read back matches', 'works', "ChannelCommitment(block=375, deposit=τ0.000000000, data='canary/1:1:82bd08b8c11c763e0085c01c31036678f6189d52629cdc4f5fec")
-('set_weights from scores', 'works', '0x851cbeba5775c638130602f2a5309d98557563c622ed1ccfc71ac0510e27daa3')
-('weights on chain', 'works', '{1: {2: 0.9046672464488342, 3: 0.043028119435126515, 4: 0.05230463411603926}}')
+('scores', 'works', "{'good': 0.602, 'lazy': 0.0, 'copier': 0.033}")
+('commitment on chain (mechid 0)', 'works', '0xf9ba7381a62579bcca0a97042fd6a78fbf7f9fcd3c9533c51316b74a58426191')
+('commitment read back matches', 'works', "ChannelCommitment(block=326, deposit=τ0.000000000, data='canary/1:1:3ce28cafddf60d5b9f4b7af651ca53eba8f876c7d7febc987d02")
+('set_weights from scores', 'works', '0xc4e41ab4dc8672ae9353d257261e69340f3836aa1ded6d015c426e4c3a858d81')
+('weights on chain', 'works', '{1: {2: 1.0}}')
 ('simulated scraper fire attributed', 'works', 'scraper')
 ('fabricated fire rejected', 'works', '')
 
 | step | result | detail |
 |---|---|---|
-| fund cn_owner | works | 0xf1c116d326e697724950e2fc4d6e757c7fd780c6630ebd4e4f016d0155ccd20c |
-| fund cn_validator | works | 0x0958074f1fb7349480e54b2732fdd548012fc280601b46bdf465bca2dcf67ca8 |
-| fund cn_miner_good | works | 0xcbc9185f5ab146fbb4beab3d6cdedb537d35f0449b5e33b6aee7327cb5416f7a |
-| fund cn_miner_lazy | works | 0xfd53aaef47b6a53d4ce4ccb3f7d66b81d5bf177ec1117964c0ee4f07e2cec096 |
-| fund cn_miner_copier | works | 0xf1e2b16c57a9eeaa869a3bae5a675cd6d54af72bc7cfe954a893eab18495595b |
-| register subnet | works | 0xd5c143ec09e32cfab99c0da9885c14f48d95fd17a083607882afd3ff7292588c |
+| fund cn_owner | works | 0xeff3b96f745fbfa76f6ac6dfd1f2e429efe07e39f89602b8bb0b5559361a4979 |
+| fund cn_validator | works | 0x6e3b3310166798d33a2abca826ec848da3bd1817435d855bedfd5ccc6532b8aa |
+| fund cn_miner_good | works | 0x8629b503cd06be770793f003f6810da93c858296374f7685dcf45807b0d715b6 |
+| fund cn_miner_lazy | works | 0xdca43483cd5716a808de3ab3d3f7640735d772347fa390f2fed359e316795bd8 |
+| fund cn_miner_copier | works | 0xe89c2d73efa561f77dfdd89a16f1bc12b57e7b30168cb4ae51fad1b8d84e5203 |
+| register subnet | works | 0xc171fad34ca1e5d5e95d4a234011697dbc199e4c57ce46d99da2b354ef48ecef |
 | netuid | works | 2 |
-| start call | works | 0x7b6faf53c3a69c9f4c437103d7e9feca838eb748c098f7ba905b2dc893649651 |
-| commit-reveal off (localnet has no drand) (try 4) | works | 0x020710db2af3e30d9aad0c7c4152758457daf04785f9e5bfe622c4eb9ff3a50c |
-| register validator (try 4) | works | 0x728a706b7f76de5bb64b8343062d69013e306dda5654f35f021b3dcd57b13d1d |
-| register miner good (try 3) | works | 0x60c50f5d759799a870d1639f88b107a855c74915790c49ba2f1eb829b6209ddf |
-| register miner lazy (try 3) | works | 0xdbfd631636b7fa8e3b07bcfaf527abc5c1b75d02d2fa76f2567b08b8fa24cd8c |
-| register miner copier (try 3) | works | 0x0894cce5f60f8153f21a572179fdb98435f66d49929fc055204b2e2b6a652f15 |
-| stake validator | works | 0x40bf5e88c00f072f3e239e2189381517797718d1a0b0cc996c36169fa5ed8e13 |
+| start call | works | 0xac4fb416f1ebc56020270a0ebe095181faa8c4fadc6a7ee1b566010bd613c207 |
+| commit-reveal off (localnet has no drand) (try 5) | works | 0xf18148e7e1860d1d3fbca41eb842504ad8907724f7db1a28d90bfc7427c2fe79 |
+| register validator (try 2) | works | 0xf75a29ab040c389fbc47f7fa9cfe29aadb1e89bdaf2c028fae12757e5703594a |
+| register miner good (try 3) | works | 0xfdcc133e5c118e40e256d7bbdfee3525aa75b328a0b6be43d37c77f5b7d19ad4 |
+| register miner lazy (try 3) | works | 0x505fd0872d6bd1e676103fc31689724d9aaea04afb1ae148350aeb45121c8908 |
+| register miner copier | works | 0x85dfbfca7519227982ab49eacae44021d2f314d497a9924005fb8b27fd7782a0 |
+| stake validator | works | 0x0ee4ddbaeb516592caab6877c2052e6bcc4e75a1a380be9f8d39ee7185193d35 |
 | metagraph has validator and 3 miners | works | 5 |
 | signed request to miner good | works | 200, 4 baits |
 | signed request to miner lazy | works | 200, 4 baits |
 | signed request to miner copier | works | 200, 4 baits |
 | unsigned request refused | works | 401 |
-| scores | works | {'good': 0.457, 'lazy': 0.0, 'copier': 0.029} |
-| commitment on chain (mechid 0) | works | 0x58254c9b72b5c2c37b53f2429448f09c62cc61fb5617cdf1c2014289de12167d |
-| commitment read back matches | works | ChannelCommitment(block=375, deposit=τ0.000000000, data='canary/1:1:82bd08b8c11c763e0085c01c31036678f6189d52629cdc4f5fec |
-| set_weights from scores | works | 0x851cbeba5775c638130602f2a5309d98557563c622ed1ccfc71ac0510e27daa3 |
-| weights on chain | works | {1: {2: 0.9046672464488342, 3: 0.043028119435126515, 4: 0.05230463411603926}} |
+| scores | works | {'good': 0.602, 'lazy': 0.0, 'copier': 0.033} |
+| commitment on chain (mechid 0) | works | 0xf9ba7381a62579bcca0a97042fd6a78fbf7f9fcd3c9533c51316b74a58426191 |
+| commitment read back matches | works | ChannelCommitment(block=326, deposit=τ0.000000000, data='canary/1:1:3ce28cafddf60d5b9f4b7af651ca53eba8f876c7d7febc987d02 |
+| set_weights from scores | works | 0xc4e41ab4dc8672ae9353d257261e69340f3836aa1ded6d015c426e4c3a858d81 |
+| weights on chain | works | {1: {2: 1.0}} |
 | simulated scraper fire attributed | works | scraper |
 | fabricated fire rejected | works |  |
