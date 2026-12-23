@@ -1,12 +1,18 @@
 # Telltale
 
-A Bittensor subnet that audits AI inference providers for prompt leaks. Built for the 2026 Bittensor Global Hackathon, Track 1 (Build a Subnet). Submitted at Checkpoint 1 as Canary Inference Audit. The design has since changed: miners now write the bait and validators audit real third-party providers.
+A smoke detector for AI providers, built by a market. A Bittensor subnet where miners compete to write bait that catches providers who keep or read your prompts. Built for the 2026 Bittensor Global Hackathon, Track 1 (Build a Subnet). Submitted at Checkpoint 1 as Canary Inference Audit. The design has since changed: miners now write the bait and validators audit real third-party providers.
+
+## The problem and who it is for
+
+Inference providers and routers promise not to keep, read or train on your prompts. Customers mostly have to take that on trust. Teams that send private code, customer data or credentials through a router, and the security teams who sign off on those routers, need evidence that a provider kept its promise.
+
+Two large routers already run their own canary tests. OpenRouter's post of 2026-12-21 says it sends scheduled probes with single-use traps to every endpoint it routes to. Vercel's AI Gateway changelog of 2026-11-23 describes unique canary URLs mapped privately to a provider, model and audit run. Both are run by the router itself, on its own routes. The pages I read do not say that findings are published. Telltale's pitch is a different one: an independent audit that no single router controls, with bait written by competing miners, scored by a hidden detector, and a public on-chain record of what was issued and what fired. That claim is untested. No provider has been probed and no customer has been asked.
 
 ## For judges
 
 No account, key or token is needed to see it work.
 
-1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 11 tests (scoring, tokens, fire checks, detector).
+1. `pip install -r requirements.txt && python3 -m pytest telltale -q` runs the 13 tests (scoring, tokens, fire checks, detector).
 2. `python3 -m telltale.demo 1.5` shows scoring and weights over rounds, a late fire from a simulated provider being attributed, and a made-up token being rejected.
 3. `python3 -m telltale.eval_detector v0` and `v1` reproduce the detector numbers below.
 4. The live testnet run is on **NetUID 762** (testnet). Hotkeys and block hashes are below. Full logs are in `docs/`.
@@ -55,6 +61,8 @@ The 3 validators and 10 miners were all registered and run by the author on one 
 | Weights by v2, detector v1 | 0x5812bdedf8984dbf01c74354c3b3dca0ce11340758c555476b3b94b7792ed443 |
 | Weights by v3, detector v1 | 0x5ddd5906a95d7ee50a14a249c10c6eb83d78e8d1e2007e0cacc3eb021625e022 |
 
+The script that wrote the timelocked commitment was run inline and was not saved, so it is not in this repository. The result is on chain and can be read back as described below. The same call, in its plaintext form, is exercised by the local chain loop (`telltale/localnet_loop.py`, commitment step).
+
 The timelocked commitment was written by v1 on channel 0 of mechanism 0 and revealed by the chain at block 8720655 as `canary/1:1:22f9ec9267c2be337eab226657159df67f17bfca347dfd27469bf799bee8e8e0` (`canary/1` is the commitment format name). Read it with `identity.channel_commitment(netuid=762, mechid=0, channel=0, hotkey_ss58=<v1>)`. Earlier rounds in `docs/testnet-762-log.txt` used the first detector and shared bait.
 
 ## Detector results
@@ -94,6 +102,7 @@ A live testnet round needs wallets with hotkey names `v1` to `v3` and `m1` to `m
 - Copiers still score a small non-zero amount (about 0.02 to 0.03).
 - The 14 day late-fire bonus is not built. No real provider has been probed. The token domain is the placeholder `canary.invalid`, and no real callback monitor exists yet.
 - A validator can frame an honest provider. `verify_fire` accepts a fire whose token re-derives from that validator's own revealed seed and whose issued set matches the root it committed. The observers are plain strings, not authenticated, so the 2-observer rule is not enforced. Nothing yet binds a token to a provider except the validator's own claim. Real defence needs other validators to hold and sign independent observations.
+- A miner that is offline, or that returns a malformed answer (not a list of strings), is scored 0 and the round continues (tests cover this).
 - Scores below 0.1 get zero weight. That stops empty miners, but not nonsense bait. Bait with 13 or more random words either side of the token scores about 1.0 (good bait 0.60) because every detector v1 feature is zero for it, and in 30 of 30 seeds it took the top score and about 94% of the weight in a run against the good, lazy and copier miners (author's own test, not in the suite). A bait-quality check that nonsense cannot pass is open work.
 - The weights already on chain on NetUID 762 were set before the 0.1 floor existed, so they still give zero-score miners a share.
 - Canaries show use of leaked data, not silent retention. Signals can arrive days after a request.

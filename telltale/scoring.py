@@ -25,11 +25,29 @@ def stealth(text, benign, seed, round_id, provider="p0", template_id="t"):
     return 1.0 if s <= thr else max(0.0, 1.0 - (s - thr) / (thr + 1.0))
 
 
+def clean_answer(texts):
+    """A miner's answer must be a list of strings. Anything else (None, a dict, [123]) counts as empty or as a zero-score entry."""
+    if not isinstance(texts, list):
+        return []
+    return [t if isinstance(t, str) else "" for t in texts]
+
+
+def fetch_baits(resp):
+    """Bait list from an HTTP response. None (miner offline), a bad status, or a body that isn't the expected JSON gives []."""
+    try:
+        if resp is None or resp.status_code != 200:
+            return []
+        return resp.json()["baits"]
+    except Exception:
+        return []
+
+
 def round_scores(miner_baits: dict, benign, seed, round_id, prior: dict):
     """miner_baits: {hotkey: [bait text, ...]}; prior: {hotkey: [older texts]} from all miners."""
     out = {}
     earlier = [t for ts in prior.values() for t in ts]  # bait the network already saw
     for hk, texts in miner_baits.items():
+        texts = clean_answer(texts)
         others = list(earlier)  # plus every miner submitted before this one in this round
         per = []
         for i, t in enumerate(texts):

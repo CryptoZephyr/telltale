@@ -33,11 +33,17 @@ async def main():
         for i, (h, w) in enumerate(miners.items()):
             body = b"{}"
             hdr = bt.http_auth.sign(val, method="POST", path="/bait", body=body, receiver_ss58=w.hotkey.ss58_address)
-            r = httpx.post(f"http://127.0.0.1:{8201 + i}/bait", content=body, headers=hdr, timeout=30)
-            collected[h] = r.json()["baits"] if r.status_code == 200 else []
-            print(f"signed request to {h} ({KINDS[h]}): {r.status_code}, {len(collected[h])} baits", flush=True)
-        r = httpx.post("http://127.0.0.1:8201/bait", content=b"{}", timeout=30)
-        print("unsigned request refused:", r.status_code, flush=True)
+            try:
+                r = httpx.post(f"http://127.0.0.1:{8201 + i}/bait", content=body, headers=hdr, timeout=30)
+            except Exception:  # miner offline
+                r = None
+            collected[h] = scoring.fetch_baits(r)
+            print(f"signed request to {h} ({KINDS[h]}): {r.status_code if r is not None else 'offline'}, {len(collected[h])} baits", flush=True)
+        try:
+            r = httpx.post("http://127.0.0.1:8201/bait", content=b"{}", timeout=30)
+            print("unsigned request refused:", r.status_code, flush=True)
+        except Exception:
+            print("unsigned request check skipped, miner 1 offline", flush=True)
     finally:
         for p in procs:
             p.terminate()

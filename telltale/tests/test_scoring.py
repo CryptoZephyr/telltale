@@ -112,3 +112,28 @@ def test_demo_ledger_total_comes_from_fires():
     with contextlib.redirect_stdout(buf):
         demo.main()
     assert "ledger: honest 0 fires, scraper 1 fire, reseller 0 fires" in buf.getvalue()
+
+
+def test_malformed_miner_answers_do_not_crash_a_round():
+    answers = {"good": sim.GOOD, "none": None, "dict": {"a": 1}, "ints": [123], "mixed": [sim.GOOD_B[0], 5, None],
+               "str": "just a string", "empty": []}
+    sc = scoring.round_scores(answers, sim.BENIGN, SEED, 1, {})
+    assert sc["good"] > 0.1
+    for k in ("none", "dict", "ints", "str", "empty"):
+        assert sc[k] == 0.0
+    assert 0.0 < sc["mixed"] < sc["good"]
+    w = scoring.softmax(sc)
+    assert w["none"] == w["dict"] == w["ints"] == 0.0
+
+
+def test_fetch_baits_handles_offline_and_bad_replies():
+    class R:
+        def __init__(self, code, body): self.status_code, self._b = code, body
+        def json(self):
+            if isinstance(self._b, Exception): raise self._b
+            return self._b
+    assert scoring.fetch_baits(None) == []
+    assert scoring.fetch_baits(R(500, {"baits": ["x"]})) == []
+    assert scoring.fetch_baits(R(200, ValueError("not json"))) == []
+    assert scoring.fetch_baits(R(200, [1, 2])) == []
+    assert scoring.fetch_baits(R(200, {"baits": ["x"]})) == ["x"]
