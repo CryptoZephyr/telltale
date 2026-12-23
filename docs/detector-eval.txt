@@ -1,0 +1,4 @@
+v0 dev: good 0.63 padded 0.75 gap -0.12 (min -0.24, good>padded in 6/30 seeds)
+v0 held-out: good 0.67 padded 0.39 gap 0.28 (min 0.09, good>padded in 30/30 seeds)
+v1 dev: good 0.90 padded 0.01 gap 0.89 (min 0.87, good>padded in 30/30 seeds)
+v1 held-out: good 0.80 padded 0.05 gap 0.75 (min 0.66, good>padded in 30/30 seeds)
